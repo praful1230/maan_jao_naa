@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ek Chhoti Si Baat, meri MOMO ke liye :)</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:ui-rounded,'Trebuchet MS',system-ui,sans-serif;color:#51434a;background:radial-gradient(circle at 15% 15%,#fff 0,transparent 30%),radial-gradient(circle at 85% 80%,#f8e7e8 0,transparent 35%),linear-gradient(135deg,#fff8f5,#f8e9e7 55%,#f3e5e8);display:grid;place-items:center;overflow-x:hidden;padding:22px}.floaties{position:fixed;inset:0;pointer-events:none;overflow:hidden}.floaty{position:absolute;bottom:-40px;opacity:.35;animation:float 10s linear infinite;font-size:18px;color:#c98c9a}@keyframes float{to{transform:translateY(-115vh) rotate(20deg);opacity:0}}.card{position:relative;width:min(100%,520px);padding:36px 27px 30px;text-align:center;background:#ffffffdf;border:1px solid #fff;border-radius:28px;box-shadow:0 22px 70px #916b6b1c;backdrop-filter:blur(10px)}.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#ad7a83;font-weight:800}.emoji{font-size:48px;margin:15px 0 8px;display:block}h1{font-size:clamp(29px,8vw,40px);line-height:1.1;margin:8px 0 14px;color:#80545f}p{font-size:16px;line-height:1.7;margin:10px auto;max-width:410px}.soft{color:#89777a;font-size:14px}.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}button{border:0;border-radius:999px;padding:14px 25px;font-size:15px;font-weight:800;cursor:pointer;transition:transform .2s,box-shadow .2s}.yes{background:#a96f7b;color:white;box-shadow:0 8px 20px #a96f7b30}.later{background:#f8eff0;color:#80545f;border:1px solid #ead8dc}.yes:hover,.later:hover{transform:translateY(-2px)}.hidden{display:none}.note{margin-top:21px;padding:16px 18px;background:#fbf3f2;border-radius:17px;font-size:15px;line-height:1.7}.tiny{font-size:12px;color:#9a8589;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="floaties" id="floaties"></div>
+<main class="card">
+<section id="intro">
+<div class="eyebrow">Just a small message</div><span class="emoji">🙂🌷</span>
+<h1>Hey you!</h1>
+<p>I know things have been a little too serious lately. Can I have one minute? Promise, no long lecture.</p>
+<p class="soft">Bas ek chhoti si baat kehni hai.</p>
+<div class="actions"><button class="yes" onclick="showSection('apology')">Haan, bolo</button></div>
+</section>
+<section id="apology" class="hidden">
+<div class="eyebrow">Okay, here it goes</div><span class="emoji">🫶</span>
+
+<h1>Tumhari feelings bhi utni hi important hain ❤️</h1>
+
+<p>
+Main nahi chahta ki sirf meri feelings aur meri soch matter kare. Tumhari side bhi utni hi important hai, kyunki tum important ho.
+</p>
+
+<div class="note">
+Tum kya feel karti ho, kya sochti ho, kis baat se hurt hoti ho ya kis cheez se khush hoti ho, main ye sab samajhna chahta hoon. Ho sakta hai main har baar tumhari feelings ko sahi se samajh na paun, lekin iska matlab ye nahi ki woh mere liye matter nahi karti.
+</div>
+
+<p>
+Main chahta hoon ki tum bina soche, bina hesitate kiye mujhse apni har baat keh sako. Tumhari feelings ko samajhna mere liye zaroori hai, unhe galat ya sahi prove karna nahi.
+</p>
+
+<p>
+Bas itna chahta hoon ki tumhe kabhi aisa na lage ki tumhari baat suni nahi ja rahi ya tumhari feelings ki value nahi hai. ❤️
+</p>
+
+
+<div class="actions"><button class="yes" onclick="showSection('question')">Achha, aage?</button></div>
+</section>
+<section id="question" class="hidden">
+<span class="emoji">🐻</span><h1>Ab thoda sa smile?</h1>
+<p>Ek chai/coffee date meri taraf se. Phone side mein, future planning band, aur sirf achhi si baatein. Deal?</p>
+<div class="actions"><button class="yes" onclick="showSection('final')">Deal! :)</button><button class="later" onclick="showLater()">Abhi mood nahi hai</button></div>
+<p class="tiny" id="gentle"></p>
+</section>
+<section id="final" class="hidden">
+<span class="emoji">🌷</span><h1>Yay, thank you!</h1>
+<p>Bas phir, ek smile udhaar rahi. Aur haan, tumhari baat dhyaan se sunni hai. Coffee date pending!</p>
+<div class="note">Thoda serious hona zaroori hai, par har waqt nahi. Kabhi-kabhi bas khush rehna bhi zaroori hai. ❤️</div>
+</section>
+</main>
+<script>
+const sections=['intro','apology','question','final'];
+function showSection(id){sections.forEach(s=>document.getElementById(s).classList.toggle('hidden',s!==id));}
+function showLater(){document.getElementById('gentle').textContent='Koi pressure nahi. Jab mann ho tab baat kar lena. Main yahin hoon.';}
+const holder=document.getElementById('floaties');for(let i=0;i<10;i++){const h=document.createElement('span');h.className='floaty';h.textContent=['♡','✿','·'][i%3];h.style.left=(Math.random()*100)+'%';h.style.animationDelay=(Math.random()*9)+'s';h.style.animationDuration=(8+Math.random()*6)+'s';holder.appendChild(h)}
+</script>
+</body>
+</html>
